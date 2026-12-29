@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 from datetime import datetime
+from pathlib import Path
 
 import pytest
 
@@ -78,3 +79,9 @@ def test_messiness_is_present(data):
     assert {"Python", "python"} <= {s.strip() for s in skills}
     assert any(s.strip() in aliases for s in skills)
     assert any(c["years_exp"] == 0 and len(c["raw_skills"]) <= 2 for c in data["candidates"])
+
+
+def test_committed_files_match_generator(tmp_path):
+    committed = Path(__file__).resolve().parents[1] / "data" / "synthetic"
+    fresh = run_cli(tmp_path, 42, "0")
+    assert fresh == {name: (committed / name).read_bytes() for name in FILES}

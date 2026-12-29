@@ -30,7 +30,7 @@ jobs: 60 rows -> data/synthetic/jobs.jsonl
 outcomes: 1200 rows -> data/synthetic/outcomes.jsonl
 ```
 
-`pytest` ends with `7 passed`. On Windows the paths are printed with `\`.
+`pytest` ends with `8 passed`. On Windows the paths are printed with `\`.
 
 ## Data
 
